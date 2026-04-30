@@ -382,6 +382,28 @@ Claude will use git to revert the changes.
 
 ---
 
+## If You Have Server Access (Cleaner Alternative)
+
+The default deploy method (`/deploy`) works with **any** WordPress host because it only uses the REST API — no server access needed. But it has to do some gymnastics under the hood (base64-encoding HTML into WPBakery shortcodes, inlining JavaScript, etc.).
+
+If you or the client's developer **do** have FTP, SSH, or WP Engine file manager access, there's a cleaner setup:
+
+### The mu-plugin approach
+
+1. Run `/preview` to export the files as normal
+2. Upload `wp-export/<name>.css` and `wp-export/<name>.js` directly to the server (e.g., via FTP to `/wp-content/uploads/landing/`)
+3. Drop `wp-export/enqueue.php` into `/wp-content/mu-plugins/` (create the folder if it doesn't exist)
+4. Edit the constants at the top of `enqueue.php` to point to your uploaded files and page ID
+5. Paste just the HTML into the WordPress page editor
+
+This avoids the base64 encoding, loads CSS and JS the "proper" WordPress way via `wp_enqueue_scripts`, and means JavaScript isn't inlined in the page content.
+
+**Ask your developer:** "Can you drop a file into `wp-content/mu-plugins/` for me?" If the answer is yes, this approach is worth using. If not, the REST API deploy works perfectly fine — it's just more of a black box.
+
+**Important:** Don't use both methods at the same time, or the CSS will load twice.
+
+---
+
 ## Glossary
 
 | Term | What it means |
