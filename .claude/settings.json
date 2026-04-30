@@ -1,0 +1,8 @@
+{
+  "enabledMcpjsonServers": [
+    "figma",
+    "chrome-devtools",
+    "github"
+  ],
+  "enableAllProjectMcpServers": true
+}
